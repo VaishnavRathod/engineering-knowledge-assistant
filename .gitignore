@@ -1,0 +1,10 @@
+
+
+# --- project-specific ---
+.env
+*.env
+data/corpus/
+data/processed/
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/

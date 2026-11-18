@@ -1,0 +1,11 @@
+# Central settings. Values come from environment variables, with safe defaults.
+import os
+from pathlib import Path
+
+CORPUS_DIR = Path(os.getenv(
+    "CORPUS_DIR",
+    "/content/drive/MyDrive/engineering-knowledge-assistant/data/corpus",
+))
+MAX_FILE_MB = int(os.getenv("MAX_FILE_MB", "50"))
+MAX_PAGES = int(os.getenv("MAX_PAGES", "1000"))
+ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
