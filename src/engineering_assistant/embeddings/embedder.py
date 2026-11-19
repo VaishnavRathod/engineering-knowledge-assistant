@@ -14,7 +14,9 @@ class Embedder:
             from sentence_transformers import SentenceTransformer
             model = SentenceTransformer(model_name, device=device)
         self.model = model
-        self.dim = model.get_sentence_embedding_dimension()
+        get_dim = getattr(model, "get_embedding_dimension", None) \
+                  or model.get_sentence_embedding_dimension
+        self.dim = get_dim()
         self.max_seq_length = getattr(model, "max_seq_length", None)
 
     def info(self) -> dict:
