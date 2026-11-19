@@ -19,3 +19,16 @@ class ExtractedDocument(BaseModel):
     num_pages: Optional[int] = None
     segments: list[TextSegment]
     warnings: list[str] = Field(default_factory=list)
+
+
+class Chunk(BaseModel):
+    chunk_id: str
+    document_id: str
+    document_name: str
+    page_number: Optional[int] = None
+    page_label: Optional[str] = None
+    section: Optional[str] = None
+    text: str
+    chunk_index: int
+    token_count: int
+    chunking_config: str      # e.g. "t200_o40"
