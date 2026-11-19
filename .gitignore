@@ -18,3 +18,7 @@ data/processed/
 .ipynb_checkpoints/
 __pycache__/
 .pytest_cache/
+
+# working notebooks (outputs may contain secrets) and local backups
+/*.ipynb
+backups/
